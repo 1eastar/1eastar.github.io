@@ -25,7 +25,7 @@ about:
   - >-
     Hello! I'm a Ph.D. student in Computer Science and Engineering at Seoul National University, advised by Professor [Gunhee Kim](https://vision.snu.ac.kr/gunhee/). Before my Ph.D., I received my M.S. and B.S. in Computer Science from Yonsei University. Previously, I was a research intern at [LG AI Research](https://www.lgresearch.ai/).
   - >-
-    My research primarily lies at the intersection of model evaluation and data synthesis, driven by the belief that better evaluation leads to better data, and better data advances machine intelligence. I am specifically interested in understandning the limitations of existing evaluation paradigms, designing benchmarks that capture real-world challenges, and synthesizing data that unlocks and extends the capabilities of LLMs.
+    My research primarily lies at the intersection of model evaluation and data synthesis, driven by the belief that better evaluation leads to better data, and better data advances machine intelligence. I am specifically interested in understanding the limitations of existing evaluation paradigms, designing benchmarks that capture real-world challenges, and synthesizing data that unlocks and extends the capabilities of LLMs.
   - >-
     Currently, I am exploring how to improve the learning and generalization of agents, with a particular focus on on-policy distillation and synthetic data generation. I am always open to exchanging ideas and exploring potential collaborations, so feel free to reach out!
     
