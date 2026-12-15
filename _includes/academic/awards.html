@@ -1,0 +1,9 @@
+{% for item in site.data.awards %}
+<div class="paper award-entry">
+  <h3 class="entry-heading">
+    <strong>{% if item.url and item.url != '' %}<a href="{{ item.url | relative_url | escape }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</strong><span class="award-venue">, {% if item.venue and item.venue != '' %}{{ item.venue | escape }} {% endif %}{{ item.year | escape }}</span>
+  </h3>
+  {% if item.description and item.description != '' %}<div class="award-description">{{ item.description | markdownify }}</div>{% endif %}
+  {% if item.organization %}<p>{{ item.organization | escape }}</p>{% endif %}
+</div>
+{% endfor %}

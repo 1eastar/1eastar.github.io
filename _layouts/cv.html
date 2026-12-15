@@ -1,0 +1,35 @@
+---
+layout: academic
+---
+<section class="docs-section" aria-labelledby="cv-heading">
+  <h2 id="cv-heading">Curriculum Vitæ</h2>
+  {% if site.data.profile.location %}<p>{{ site.data.profile.location | escape }}</p>{% endif %}
+  {% if site.data.profile.cv_url and site.data.profile.cv_url != '' %}<a class="button" href="{{ site.data.profile.cv_url | relative_url | escape }}">Download PDF</a>{% endif %}
+  <button class="button print-cv" type="button" onclick="window.print()">Print / Save as PDF</button>
+</section>
+<section class="docs-section" aria-labelledby="cv-education-heading">
+  <h2 id="cv-education-heading">Education</h2>
+  {% include academic/education.html %}
+</section>
+<section class="docs-section" aria-labelledby="cv-experience-heading">
+  <h2 id="cv-experience-heading">Industrial Experience</h2>
+  {% for item in site.data.experience %}
+  <div class="paper">
+    <h3 class="entry-heading"><strong>{{ item.organization | escape }}</strong><span class="entry-period">{{ item.period | escape }}</span></h3>
+    <p>{{ item.role | escape }}</p>
+    {% if item.description %}{{ item.description | markdownify }}{% endif %}
+    {% if item.mentors %}<p><i>Mentors: {{ item.mentors | escape }}</i></p>{% endif %}
+    {% if item.advisor %}<p><i>Advisor: {{ item.advisor | escape }}</i></p>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+<section class="docs-section" aria-labelledby="cv-publications-heading">
+  <h2 id="cv-publications-heading">Publications</h2>
+  {% include academic/publications.html %}
+</section>
+{% if site.data.awards.size > 0 %}
+<section class="docs-section" aria-labelledby="cv-awards-heading">
+  <h2 id="cv-awards-heading">Awards &amp; Honors</h2>
+  {% include academic/awards.html %}
+</section>
+{% endif %}

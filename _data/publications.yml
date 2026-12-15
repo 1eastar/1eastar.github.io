@@ -1,0 +1,133 @@
+# 위에서부터 같은 연도 안의 표시 순서입니다. 연도는 자동으로 내림차순 정렬됩니다.
+# authors의 ‡는 공동 기여 표시이며, 프로필의 이름은 자동으로 강조됩니다.
+# links에 Paper / Code / Project 등의 링크를 추가할 수 있습니다.
+# 첫 논문의 기존 링크는 홈페이지 자신을 가리켜 비워 두었습니다. 실제 URL이 생기면 추가하세요.
+- title: 'Same Website, Different Implementations: Rethinking Robustness of Web Agents'
+  year: 2026
+  authors: Dongjin Kang, Gunhee Kim
+  venue: Preprint
+  links: []
+- title: 'WebArena-Pro: A Heterogeneous, Multimodal, Reproducible Benchmark for Web Agents'
+  year: 2026
+  authors: Imene Kerboua‡, Fatemeh Pesaran Zadeh‡, Xing Han Lù, Weijian Qi, Alexander Miller, Junyi Song,
+    Yunjia Tian, Dongjin Kang, Seyeon Choi, Marzia Nouri, Ewen Gueguen, Matteo Boglioni, Fengyuan Liu,
+    Zeyi Liao, Mengqi Yuan, Yue Li, Alexandre Lacoste, Alexandre Drouin, Spandana Gella, Huan Sun, Gunhee
+    Kim, Siva Reddy
+  venue: NeurIPS 2026
+  links:
+  - label: Paper
+    url: https://arxiv.org/abs/2611.17955
+  - label: Code
+    url: https://github.com/McGill-NLP/webarena-pro
+  - label: Data
+    url: https://huggingface.co/datasets/WebArena-Pro/WebArena-Pro
+- title: 'Web-Shepherd: Advancing PRMs for Reinforcing Web Agents'
+  year: 2025
+  authors: Hyungjoo Chae‡, Sunghwan Kim‡, Junhee Cho, Seungone Kim, Seungjun Moon, Gyeom Hwangbo, Dongha
+    Lim, Minjin Kim, Yeonjun Hwang, Minju Gwak, Dongwook Choi, Minseok Kang, Gwanhoon Im, ByeongUng Cho,
+    Hyojun Kim, Jun Hee Han, Taeyoon Kwon, Minju Kim, Beong-woo Kwak, Dongjin Kang, Jinyoung Yeo
+  venue: NeurIPS 2025
+  links:
+  - label: Paper
+    url: https://arxiv.org/abs/2505.15277
+  - label: Code
+    url: https://github.com/kyle8581/Web-Shepherd
+  - label: Data
+    url: https://huggingface.co/datasets/LangAGI-Lab/WebPRMCollection_preference_pair
+  award: Spotlight
+- title: 'ToolHaystack: Stress-Testing Tool-Augmented Language Models in Realistic Long-Term Interactions'
+  year: 2025
+  authors: Beong-woo Kwak, Minju Kim, Dongha Lim, Hyungjoo Chae, Dongjin Kang, Sunghwan Kim, Dongil Yang,
+    Jinyoung Yeo
+  venue: EMNLP 2025 findings
+  links:
+  - label: Paper
+    url: https://arxiv.org/abs/2505.23662
+  - label: Code
+    url: https://github.com/bwookwak/ToolHaystack
+  - label: Data
+    url: https://huggingface.co/datasets/LangAGI-Lab/WebPRMCollection_preference_pair
+- title: Rethinking Reward Model Evaluation Through the Lens of Reward Overoptimization
+  year: 2025
+  authors: Sunghwan Kim‡, Dongjin Kang‡, Taeyoon Kwon, Hyungjoo Chae, Dongha Lee, Jinyoung Yeo
+  venue: ACL 2025
+  links:
+  - label: Paper
+    url: https://arxiv.org/abs/2505.12763
+  - label: Code
+    url: https://github.com/kimsh0507/rethinking_rm_eval
+  award: Oral
+- title: 'One Missing Piece for Open-Source Reasoning Models: A Dataset to Mitigate Cold-Starting Short
+    CoT LLMs in RL'
+  year: 2025
+  authors: Hyungjoo Chae‡, Dongjin Kang‡, Jihyuk Kim, Beong-woo Kwak, Sunghyun Park, Haeju Park, Jinyoung
+    Yeo, Moontae Lee, Kyungjae Lee
+  venue: ACL 2024 Industry
+  links:
+  - label: Paper
+    url: https://arxiv.org/abs/2506.02338
+  - label: Code
+    url: https://github.com/LGAI-Research/Long-CoT-Collection
+- title: Evaluating Robustness of Reward Models for Mathematical Reasoning
+  year: 2024
+  authors: Sunghwan Kim‡, Dongjin Kang‡, Taeyoon Kwon, Hyungjoo Chae, Jungsoo Won, Dongha Lee, Jinyoung
+    Yeo
+  venue: Arxiv preprint.
+  links:
+  - label: Paper
+    url: https://arxiv.org/abs/2410.01729
+  - label: Data
+    url: https://huggingface.co/datasets/RewardMATH/RewardMATH
+- title: 'Coffee-gym: An environment for evaluating and improving natural language feedback on erroneous
+    code'
+  year: 2024
+  authors: Hyungjoo Chae‡, Taeyoon Kwon‡, Seungjun Moon‡, Yongho Song, Dongjin Kang, Kai Tzu-iunn Ong,
+    Beong-woo Kwak, Seonghyeon Bae, Seung-won Hwang, Jinyoung Yeo
+  venue: EMNLP 2024
+  links:
+  - label: Paper
+    url: https://arxiv.org/abs/2409.19715
+  - label: Data
+    url: https://huggingface.co/datasets/Coffee-Gym/COFFEE-Dataset
+- title: 'Cactus: Towards Psychological Counseling Conversations using Cognitive Behavioral Theory'
+  year: 2024
+  authors: Suyeon Lee‡, Sunghwan Kim‡, Minju Kim‡, Dongjin Kang, Dongil Yang, Harim Kim, Minseok Kang,
+    Dayi Jung, Min Hee Kim, Seungbeen Lee, Kyoung-Mee Chung, Youngjae Yu, Dongha Lee, Jinyoung Yeo
+  venue: EMNLP 2024 findings
+  links:
+  - label: Paper
+    url: https://arxiv.org/abs/2407.03103
+  - label: Code
+    url: https://github.com/coding-groot/cactus
+  - label: Data
+    url: https://huggingface.co/collections/LangAGI-Lab/cactus-towards-psychological-counseling-conversations
+- title: Can Large Language Models be Good Emotional Supporter? Mitigating Preference Bias on Emotional
+    Support Conversation
+  year: 2024
+  authors: Dongjin Kang‡, Sunghwan Kim‡, Taeyoon Kwon, Seungjun Moon, Hyunsouk Cho, Youngjae Yu, Dongha
+    Lee, Jinyoung Yeo
+  venue: ACL 2024
+  links:
+  - label: Paper
+    url: https://arxiv.org/abs/2402.13211
+  - label: Code
+    url: https://github.com/1eastar/EmotionalSupport
+  award: Outstanding Paper Award
+- title: 'Coffee: Boost your code llms by fixing bugs with feedback'
+  year: 2024
+  authors: Seungjun Moon‡, Yongho Song‡, Hyungjoo Chae‡, Taeyoon Kwon, Dongjin Kang, Kai Tzu-iunn Ong,
+    Seung-won Hwang, Jinyoung Yeo
+  venue: Arxiv Preprint
+  links:
+  - label: Paper
+    url: https://arxiv.org/abs/2311.07215
+  - label: Data
+    url: https://huggingface.co/datasets/Coffee-Gym/COFFEE-Dataset
+- title: 'Large language models are clinical reasoners: Reasoning-aware diagnosis framework with prompt-generated rationales'
+  year: 2024
+  authors: Taeyoon Kwon‡, Kai Tzu-iunn Ong‡, Dongjin Kang, Seungjun Moon, Jeong Ryong Lee, Dosik Hwang,
+    Yongsik Sim, Beomseok Sohn, Dongha Lee, Jinyoung Yeo
+  venue: AAAI 2024
+  links:
+  - label: Paper
+    url: https://arxiv.org/abs/2312.07399

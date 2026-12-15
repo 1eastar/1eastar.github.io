@@ -1,0 +1,20 @@
+{% if site.data.profile.cv_url and site.data.profile.cv_url != '' %}
+  <a href="{{ site.data.profile.cv_url | relative_url | escape }}" aria-label="CV (PDF)" title="CV (PDF)"><i class="fa fa-download" aria-hidden="true"></i></a>
+{% else %}
+  <a href="{{ '/cv/' | relative_url | escape }}" aria-label="CV" title="CV"><i class="fa fa-download" aria-hidden="true"></i></a>
+{% endif %}
+{% for link in site.data.profile.links %}
+  {% if link.url and link.url != '' %}
+  <a href="{{ link.url | relative_url | escape }}" aria-label="{{ link.label | escape }}" title="{{ link.label | escape }}">
+    {% case link.icon %}
+      {% when 'scholar' %}<i class="ai ai-google-scholar-square" aria-hidden="true"></i>
+      {% when 'semantic-scholar' %}<i class="ai ai-semantic-scholar-square" aria-hidden="true"></i>
+      {% when 'github' %}<i class="fa fa-github" aria-hidden="true"></i>
+      {% when 'linkedin' %}<i class="fa fa-linkedin-square" aria-hidden="true"></i>
+      {% when 'orcid' %}<i class="ai ai-orcid" aria-hidden="true"></i>
+      {% when 'email' %}<i class="fa fa-envelope" aria-hidden="true"></i>
+      {% else %}<span class="profile-link-label">{{ link.label | escape }}</span>
+    {% endcase %}
+  </a>
+  {% endif %}
+{% endfor %}

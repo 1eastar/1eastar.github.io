@@ -1,0 +1,58 @@
+---
+layout: academic
+---
+{% for section in site.data.homepage.sections %}
+  {% case section.id %}
+    {% when 'about' %}
+      {% if site.data.profile.about.size > 0 %}
+      <section class="docs-section" id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">{{ section.title | escape }}</h2>
+        {% for paragraph in site.data.profile.about %}{{ paragraph | markdownify }}{% endfor %}
+      </section>
+      {% endif %}
+    {% when 'news' %}
+      {% if site.data.news.size > 0 %}
+      <section class="docs-section" id="news" aria-labelledby="news-heading">
+        <h2 id="news-heading">{{ section.title | escape }}</h2>
+        <ul class="news-list">
+          {% for item in site.data.news %}
+          <li><time datetime="{{ item.date | replace: '.', '-' }}">{{ item.date | escape }}</time><div>{{ item.text | markdownify }}</div></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    {% when 'education' %}
+      {% if site.data.education.size > 0 %}
+      <section class="docs-section" id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">{{ section.title | escape }}</h2>
+        {% include academic/education.html %}
+      </section>
+      {% endif %}
+    {% when 'publications' %}
+      {% if site.data.publications.size > 0 %}
+      <section class="docs-section" id="publications" aria-labelledby="publications-heading">
+        <h2 id="publications-heading">{{ section.title | escape }}</h2>
+        {% include academic/publications.html %}
+      </section>
+      {% endif %}
+    {% when 'awards' %}
+      {% if site.data.awards.size > 0 %}
+      <section class="docs-section" id="awards" aria-labelledby="awards-heading">
+        <h2 id="awards-heading">{{ section.title | escape }}</h2>
+        {% include academic/awards.html %}
+      </section>
+      {% endif %}
+    {% when 'experience' %}
+      {% if site.data.vitae.size > 0 %}
+      <section class="docs-section vitae-section" id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">{{ section.title | escape }}</h2>
+        {% if site.data.profile.cv_url and site.data.profile.cv_url != '' %}
+        <p>Full CV in <a href="{{ site.data.profile.cv_url | relative_url | escape }}">PDF</a>.</p>
+        {% else %}
+        <p><a href="{{ '/cv/' | relative_url | escape }}">View full CV</a>.</p>
+        {% endif %}
+        {% include academic/timeline.html %}
+      </section>
+      {% endif %}
+  {% endcase %}
+{% endfor %}

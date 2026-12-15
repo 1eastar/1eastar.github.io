@@ -1,0 +1,66 @@
+{% assign profile = site.data.profile %}
+<!doctype html>
+<html lang="{{ site.locale | default: 'en-US' | split: '-' | first }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ profile.name | escape }}</title>
+  <meta name="description" content="{{ profile.description | escape }}">
+  <meta name="author" content="{{ profile.name | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ profile.name | escape }}{% if page.title %} · {{ page.title | escape }}{% endif %}">
+  <meta property="og:description" content="{{ profile.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+  {% if profile.photo and profile.photo != '' %}<meta property="og:image" content="{{ profile.photo | absolute_url | escape }}">{% endif %}
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url | escape }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Raleway:400,300,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/vendor/skeleton/normalize.css' | relative_url | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/vendor/skeleton/skeleton.css' | relative_url | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/vendor/font-awesome/css/font-awesome.min.css' | relative_url | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/vendor/academicons/css/academicons.min.css' | relative_url | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/css/timeline.css' | relative_url | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url | escape }}">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="container">
+    <header class="header">
+      <div class="row">
+        {% if profile.photo and profile.photo != '' %}
+        <div class="three columns">
+          <a class="profile-photo" href="{{ '/' | relative_url | escape }}" aria-label="{{ profile.name | escape }} — Home">
+            <img class="u-max-full-width" src="{{ profile.photo | relative_url | escape }}" alt="{{ profile.name | escape }}" width="500" height="643" fetchpriority="high">
+          </a>
+        </div>
+        {% endif %}
+        <div class="{% if profile.photo and profile.photo != '' %}nine{% else %}twelve{% endif %} columns main-description">
+          <h1>{{ profile.name | escape }}</h1>
+          {% if profile.role and profile.role != '' %}<p>{{ profile.role | escape }}</p>{% endif %}
+          {% if profile.email and profile.email != '' %}<p><a class="email-link" href="mailto:{{ profile.email | escape }}">{{ profile.email | escape }}</a></p>{% endif %}
+          <div class="profile-links" aria-label="Profile links">
+            {% include academic/profile-links.html %}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="content" tabindex="-1">
+      {% if page.permalink != '/' %}<a class="back-link" href="{{ '/' | relative_url | escape }}">← Home</a>{% endif %}
+      {{ content }}
+    </main>
+
+    <footer class="footer">
+      <div class="row">
+        <div class="four columns">{{ profile.name | escape }}</div>
+        <div class="four columns">{{ site.data.homepage.footer_note | escape }}</div>
+        <div class="four columns footer-links">{% include academic/profile-links.html %}</div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

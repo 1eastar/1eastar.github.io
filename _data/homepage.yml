@@ -1,0 +1,17 @@
+# 섹션의 제목과 순서입니다. 표시하지 않을 섹션은 목록에서 삭제하세요.
+sections:
+  - id: about
+    title: About
+  - id: news
+    title: Recent News
+  - id: education
+    title: Education
+  - id: publications
+    title: Publications
+  - id: awards
+    title: Awards & Honors
+  - id: experience
+    title: Vitæ
+
+publication_note: "‡ indicates equal contribution."
+footer_note: ""

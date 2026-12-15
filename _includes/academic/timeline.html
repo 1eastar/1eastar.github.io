@@ -1,0 +1,19 @@
+{% assign timeline_items = site.data.vitae | sort: 'sort_date' | reverse %}
+<ul class="timeline">
+  {% for item in timeline_items %}
+  <li>
+    <div class="{% if item.category == 'school' %}direction-r{% else %}direction-l{% endif %}">
+      <div class="flag-wrapper">
+        <span class="flag">{{ item.place | escape }}</span>
+        <span class="time-wrapper"><span class="time">{{ item.period | escape }}</span></span>
+      </div>
+      <div class="desc">
+        <strong>{{ item.role | escape }}</strong>
+        {% if item.description %}{{ item.description | markdownify }}{% endif %}
+        {% if item.mentors %}<p>Mentors: {{ item.mentors | escape }}</p>{% endif %}
+        {% if item.advisor %}<p>Advisor: {{ item.advisor | escape }}</p>{% endif %}
+      </div>
+    </div>
+  </li>
+  {% endfor %}
+</ul>

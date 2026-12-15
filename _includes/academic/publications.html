@@ -1,0 +1,22 @@
+{% assign publication_years = site.data.publications | group_by: 'year' | sort: 'name' | reverse %}
+{% capture highlighted_name %}<strong class="author-self"><u>{{ site.data.profile.name | escape }}</u></strong>{% endcapture %}
+{% for year in publication_years %}
+<div class="publication-year">
+  <h3>{{ year.name | escape }}</h3>
+  {% for paper in year.items %}
+  <article class="paper publication">
+    <h4 class="title">{{ paper.title | escape }}</h4>
+    <p class="authors">{{ paper.authors | escape | replace: site.data.profile.name, highlighted_name | replace: '‡', '<sup>‡</sup>' }}</p>
+    <p class="venue"><i>{% if paper.award %}<strong class="paper-award">[{{ paper.award | escape }}]</strong> {% endif %}{{ paper.venue | escape }}</i></p>
+    {% if paper.links.size > 0 %}
+    <div class="paper-buttons">
+      {% for link in paper.links %}
+        {% if link.url and link.url != '' %}<a class="button" href="{{ link.url | relative_url | escape }}" aria-label="{{ link.label | escape }}: {{ paper.title | escape }}">{{ link.label | escape }}</a>{% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% endfor %}
+{% if site.data.homepage.publication_note %}<p class="publication-note">{{ site.data.homepage.publication_note | escape }}</p>{% endif %}

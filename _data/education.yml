@@ -1,0 +1,19 @@
+# 학력은 위에서부터 표시됩니다. 실제 이력에 맞게 기간과 학위를 수정하세요.
+- institution: Seoul National University
+  sort_date: "2026"
+  period: 2026 – present
+  degree: Ph.D. in Computer Science and Engineering
+  advisor: Prof. Gunhee Kim
+  advisor_url: https://vision.snu.ac.kr/gunhee/
+
+- institution: Yonsei University
+  sort_date: "2024"
+  period: 2024 – 2025
+  degree: M.S. in Computer Science
+  advisor: Prof. Jinyoung Yeo
+  advisor_url: https://jinyeo.weebly.com/
+
+- institution: Yonsei University
+  sort_date: "2017"
+  period: 2017 – 2023
+  degree: B.S. in Computer Science

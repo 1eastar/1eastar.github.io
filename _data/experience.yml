@@ -1,0 +1,13 @@
+# 경력은 위에서부터 표시됩니다. description에는 Markdown을 사용할 수 있습니다.
+- organization: LG AI Research
+  sort_date: "2024-08"
+  period: Aug. 2024 – Apr. 2025
+  role: "Research Intern (Mentors: Moontae Lee, Kyungjae Lee)"
+  description: >-
+    Synthesizing a Dataset to Mitigate Cold-Starting Short CoT LLMs in RL
+
+- organization: Tutoring, Market Designers Inc.
+  sort_date: "2024-04"
+  period: Apr. 2024 – Jul. 2024
+  role: "Part-time Research Scientist (Mentor: Jinyoung Yeo)"
+  description: "Build/Optimize an AI English tutor for learners"

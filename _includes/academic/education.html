@@ -1,0 +1,7 @@
+{% for item in site.data.education %}
+<div class="paper education-entry">
+  <p class="title entry-heading"><strong>{{ item.institution | escape }}</strong><span class="entry-period">{{ item.period | escape }}</span></p>
+  <p>{{ item.degree | escape }}{% if item.advisor %} (Advisor: {% if item.advisor_url %}<a href="{{ item.advisor_url | escape }}">{{ item.advisor | escape }}</a>{% else %}{{ item.advisor | escape }}{% endif %}){% endif %}</p>
+  {% if item.location %}<p class="entry-location">{{ item.location | escape }}</p>{% endif %}
+</div>
+{% endfor %}

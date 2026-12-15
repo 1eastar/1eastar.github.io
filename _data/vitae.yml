@@ -1,0 +1,34 @@
+# Vitæ 타임라인 전용 데이터입니다. 이 파일만 수정해 독립적으로 관리하세요.
+# education.yml / experience.yml의 변경은 이 목록에 자동 반영되지 않습니다.
+# category: work는 왼쪽, school은 오른쪽에 표시됩니다.
+# sort_date는 최신순 정렬용 문자열이며, 화면에 표시할 기간은 period에 입력하세요.
+# 문장에 콜론(:)이 있으면 값 전체를 따옴표로 감싸세요.
+- place: Seoul National University
+  category: school
+  sort_date: '2026'
+  period: 2026 – present
+  role: "Ph.D. Student (Advisor: Prof. Gunhee Kim)"
+  description: 'Advancing Maching Intelligence through Evaluation and Data Synthesis'
+- place: LG AI Research
+  category: work
+  sort_date: 2024-08
+  period: Aug. 2024 – Apr. 2025
+  role: 'Research Intern (Mentors: Moontae Lee, Kyungjae Lee)'
+  description: 'Synthesizing a Dataset to Mitigate Cold-Starting Short CoT LLMs in RL'
+- place: Tutoring, Market Designers Inc.
+  category: work
+  sort_date: 2024-04
+  period: Apr. 2024 – Jul. 2024
+  role: 'Part-time Research Scientist (Mentor: Jinyoung Yeo)'
+  description: 'Build/Optimize an AI English tutor for learners'
+- place: Yonsei University
+  category: school
+  sort_date: '2024'
+  period: 2024 – 2025
+  role: "M.S. Student (Advisor: Prof. Jinyoung Yeo)"
+  description: 'Understanding the Capabilities and Limitations of LLMs'
+- place: Yonsei University
+  category: school
+  sort_date: '2017'
+  period: 2017 – 2023
+  role: B.S. in Computer Science
