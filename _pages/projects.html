@@ -1,0 +1,16 @@
+---
+layout: academic
+title: Research Projects
+permalink: /project/
+---
+<section class="docs-section" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Research Projects</h2>
+  {% for entry in site.data.projects %}{% assign project = entry[1] %}
+  <article class="paper">
+    <h3 class="entry-heading"><strong><a href="{{ project.url | relative_url | escape }}">{{ project.name | escape }}</a></strong><span class="entry-period">{{ project.year }}</span></h3>
+    <p>{{ project.title | escape }}: {{ project.subtitle | escape }}</p>
+    <p>{{ project.description | escape }}</p>
+    <div class="paper-buttons"><a class="button" href="{{ project.url | relative_url | escape }}">Project page</a></div>
+  </article>
+  {% endfor %}
+</section>

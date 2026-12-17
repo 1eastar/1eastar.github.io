@@ -1,0 +1,63 @@
+{% assign project = site.data.projects[page.project_id] %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ project.name | escape }} — {{ project.title | escape }}</title>
+  <meta name="description" content="{{ project.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ project.name | escape }}: {{ project.title | escape }}">
+  <meta property="og:description" content="{{ project.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+  <meta property="og:image" content="{{ project.url | append: 'assets/overview.webp' | absolute_url | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="{{ project.url | append: 'assets/favicon.svg' | relative_url | escape }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/vendor/font-awesome/css/font-awesome.min.css' | relative_url | escape }}">
+  <link rel="stylesheet" href="{{ project.url | append: 'assets/site.css' | relative_url | escape }}">
+  <script src="{{ project.url | append: 'assets/site.js' | relative_url | escape }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <nav class="site-nav" aria-label="Project navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="3" width="20" height="21" rx="4"/><rect x="3" y="8" width="20" height="21" rx="4"/><path d="M3 15h20"/><circle cx="7.5" cy="11.5" r=".8"/><circle cx="11" cy="11.5" r=".8"/></svg>{{ project.name | escape }}</a>
+      <div class="nav-links">
+        <a href="#benchmark">Testbed</a>
+        <a href="#results">Inference</a>
+        <a href="#training">Training</a>
+        <a href="#citation">Citation</a>
+      </div>
+      <a class="all-projects" href="{{ '/project/' | relative_url | escape }}">All projects <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+
+  <main id="content">
+    <header class="hero" id="top">
+      <div class="container">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> {{ project.eyebrow | escape }}</p>
+        <h1><span class="wordmark">Web<span>Variants</span></span><span class="paper-title">{{ project.title | escape }}</span><span class="paper-subtitle">{{ project.subtitle | escape }}</span></h1>
+        <p class="hero-summary">{{ project.hero_summary | escape }}</p>
+        <p class="authors">{% for author in project.authors %}<a href="{{ author.url | escape }}">{{ author.name | escape }}</a>{% unless forloop.last %}<span class="author-separator" aria-hidden="true">·</span>{% endunless %}{% endfor %}</p>
+        <p class="affiliation">{{ project.affiliation | escape }}</p>
+        <div class="resource-links" aria-label="Project resources">
+          {% if project.paper_url and project.paper_url != '' %}<a class="button button-dark" href="{{ project.paper_url | relative_url | escape }}"><i class="fa fa-file-text-o" aria-hidden="true"></i> Paper</a>{% else %}<span class="button button-pending" aria-disabled="true"><i class="fa fa-file-text-o" aria-hidden="true"></i> Paper <span class="soon">Soon</span></span>{% endif %}
+          {% if project.code_url and project.code_url != '' %}<a class="button button-dark" href="{{ project.code_url | escape }}"><i class="fa fa-github" aria-hidden="true"></i> Code</a>{% else %}<span class="button button-pending" aria-disabled="true"><i class="fa fa-github" aria-hidden="true"></i> Code <span class="soon">Soon</span></span>{% endif %}
+          <a class="button button-primary" href="#overview">Explore the study <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="research-axes" aria-label="Two perspectives on implementation">
+          {% for axis in project.research_axes %}<a class="research-axis" href="{{ axis.url | escape }}"><span class="axis-label">{{ axis.label | escape }}</span><strong>{{ axis.title | escape }}</strong><p>{{ axis.description | escape }}</p></a>{% endfor %}
+        </div>
+      </div>
+    </header>
+    {{ content }}
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><span>{{ project.name | escape }} · {{ project.year }}</span><div><a href="{{ '/project/' | relative_url | escape }}">All projects</a><a href="{{ '/' | relative_url | escape }}">Dongjin Kang <span aria-hidden="true">↗</span></a></div></div></footer>
+</body>
+</html>

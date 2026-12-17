@@ -1,0 +1,8 @@
+---
+layout: null
+sitemap: false
+---
+name,observation,default,div,poor,icon,flat,f1
+{% for model in site.data.projects.webvariants.models -%}
+"{{ model.name | replace: '"', '""' }}","{{ model.observation | replace: '"', '""' }}",{{ model.default }},{{ model.div }},{{ model.poor }},{{ model.icon }},{{ model.flat }},{{ model.f1 }}
+{% endfor -%}

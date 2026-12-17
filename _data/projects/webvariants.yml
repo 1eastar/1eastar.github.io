@@ -1,0 +1,234 @@
+# WebVariants project page content. Paper and code URLs can be filled in after release.
+# Results: Table 1. Training: Figures 1 and 7 of _tmp/WebVariants.pdf.
+# Code snippets explain the interventions; they are illustrative, not agent trajectories.
+name: WebVariants
+url: /project/WebVariants/
+title: Same Website, Different Implementations
+subtitle: Rethinking Robustness of Web Agents
+description: Studying how website implementation affects inference-time behavior and generalization from training, using WebVariants as a controlled testbed.
+eyebrow: Website implementation · inference & training
+hero_summary: >-
+  We study how functionally equivalent implementations change agent behavior at inference time,
+  and how implementation diversity in training affects transfer to new websites.
+research_axes:
+- label: Inference
+  title: Behavior & evaluation
+  url: '#results'
+  description: Implementation changes task success, agent rankings, and termination.
+- label: Training
+  title: Learning & generalization
+  url: '#training'
+  description: Implementation diversity in training improves transfer to unseen websites.
+authors:
+- name: Dongjin Kang
+  url: https://1eastar.github.io/
+- name: Gunhee Kim
+  url: https://vision.snu.ac.kr/gunhee/
+affiliation: Seoul National University
+paper_url: ''
+code_url: ''
+year: 2026
+stats:
+- value: '9'
+  label: Websites
+- value: '5'
+  label: Implementations each
+- value: '228'
+  label: Shared tasks
+- value: "1,140"
+  label: Task–environment pairs
+variants:
+- id: default
+  label: Default
+  type: Original implementation
+  title: The audited starting point.
+  description: A manually audited website with semantic HTML, accessibility metadata, visible labels, and normal
+    visual affordances.
+  cue: All original cues preserved
+  code: |-
+    <button aria-label="Main menu"
+            class="menu-toggle">
+      <svg>...</svg>
+    </button>
+  observation: 'button "Main menu", focusable: true'
+- id: div
+  label: Div-25%
+  type: HTML semantics
+  title: Same action. Less semantic structure.
+  description: Replace 25% of interactive semantic elements with generic div elements. JavaScript event handlers
+    preserve their behavior.
+  cue: Semantic tags → generic divs
+  code: |-
+    <div aria-label="Main menu"
+         class="menu-toggle">
+      <svg>...</svg>
+    </div>
+    // A JavaScript listener preserves the action.
+  observation: Semantic roles may disappear from the accessibility tree.
+- id: poor
+  label: Poor-A11y
+  type: Accessibility metadata
+  title: Same appearance. Fewer accessibility cues.
+  description: Remove explicit roles, aria-* attributes, and alternative text while preserving the DOM structure,
+    styling, and interaction behavior.
+  cue: Explicit accessibility metadata removed
+  code: |-
+    <button class="menu-toggle">
+      <svg>...</svg>
+    </button>
+  observation: 'button "", focusable: true'
+- id: icon
+  label: Icon-UI
+  type: Textual labels
+  title: Same meaning. A different visible signal.
+  description: Replace visible text labels on selected interactive controls with corresponding icons, preserving
+    accessible names and interaction behavior.
+  cue: Visible words → icons; accessible names preserved
+  code: |-
+    <button aria-label="View all">
+      <svg><!-- arrow icon --></svg>
+    </button>
+  observation: button "View all" — the screenshot now shows an icon.
+- id: flat
+  label: Flat-UI
+  type: Visual affordances
+  title: Same functionality. Subtler visual affordances.
+  description: Starting from Icon-UI, simplify borders, backgrounds, and styling cues that distinguish interactive
+    controls and interface regions.
+  cue: Icon-UI + reduced visual prominence
+  code: |-
+    <button aria-label="View all"
+            class="flat-control">
+      <svg><!-- arrow icon --></svg>
+    </button>
+    /* Simplified borders and backgrounds. */
+  observation: Accessible names remain; visible interaction cues are weaker.
+models:
+- name: Go-Browse-WA-7B
+  observation: Text
+  default: 11.84
+  div: 8.33
+  poor: 3.07
+  icon: 17.11
+  flat: 10.09
+  f1: 29.9
+- name: BrowserAgent-RFT (7B)
+  observation: Text
+  default: 8.33
+  div: 3.95
+  poor: 3.51
+  icon: 10.96
+  flat: 8.33
+  f1: 21.92
+- name: UI-TARS-1.5-7B
+  observation: Screenshot
+  default: 5.7
+  div: 5.26
+  poor: 7.89
+  icon: 3.51
+  flat: 3.07
+  f1: 17.29
+- name: Holo1-7B
+  observation: Screenshot
+  default: 3.07
+  div: 3.51
+  poor: 4.39
+  icon: 2.19
+  flat: 0.88
+  f1: 11.94
+- name: MolmoWeb-8B
+  observation: Screenshot
+  default: 6.58
+  div: 8.33
+  poor: 4.82
+  icon: 5.26
+  flat: 0.88
+  f1: 19.38
+- name: MolmoWeb-4B
+  observation: Screenshot
+  default: 6.14
+  div: 4.82
+  poor: 4.39
+  icon: 5.7
+  flat: 1.75
+  f1: 16.44
+- name: OpenWebRL-4B
+  observation: Screenshot
+  default: 12.72
+  div: 9.65
+  poor: 14.91
+  icon: 10.53
+  flat: 6.14
+  f1: 30.56
+- name: Qwen3.5-4B
+  observation: Text + screenshot
+  default: 17.54
+  div: 6.58
+  poor: 8.33
+  icon: 17.98
+  flat: 16.67
+  f1: 35.76
+- name: Gemma4-E4B-it
+  observation: Text + screenshot
+  default: 17.98
+  div: 8.77
+  poor: 8.33
+  icon: 17.11
+  flat: 17.98
+  f1: 35.62
+training:
+- name: Qwen3.5-4B
+  base: 37.73
+  single: 43.28
+  multi: 52.37
+  budget:
+  - 52.37
+  - 49.38
+  - 46.07
+- name: Gemma4-E2B-it
+  base: 20.49
+  single: 26.57
+  multi: 30.23
+  budget:
+  - 30.23
+  - 26.44
+  - 25.68
+websites:
+- name: Clinical records
+  tasks: 24
+- name: Patient communication
+  tasks: 24
+- name: GitLab
+  tasks: 28
+- name: Gmail
+  tasks: 12
+- name: Accounts & contacts
+  tasks: 24
+- name: Handshake
+  tasks: 40
+- name: Linear
+  tasks: 24
+- name: PayPal
+  tasks: 28
+- name: Xero
+  tasks: 24
+abstract: >-
+  Website functionality can stay the same while its implementation changes the structural, textual,
+  and visual signals available to an agent. We study the consequences for both inference and training,
+  using WebVariants as a controlled testbed with nine websites, five implementations each, and 228 shared
+  tasks. At inference time, implementation changes substantially affect task success, relative agent
+  rankings, and successful termination after task completion. These effects occur across text-based,
+  screenshot-based, and multimodal agents, and richer observations do not consistently remove them.
+  For training, supervision from one implementation transfers well to other implementations of seen
+  websites, but less consistently to unseen websites. Under a matched training budget, training across
+  multiple implementations improves robustness on unseen websites, especially when that budget covers
+  more unique tasks. Together, the findings establish website implementation as an important factor
+  in understanding inference-time behavior and designing training for generalization.
+citation: |-
+  @misc{kang2026webvariants,
+    title = {Same Website, Different Implementations:
+             Rethinking Robustness of Web Agents},
+    author = {Kang, Dongjin and Kim, Gunhee},
+    year = {2026},
+    url = {https://1eastar.github.io/project/WebVariants/}
+  }

@@ -1,4 +1,6 @@
 # 최신 소식을 위에 추가하세요. text에는 Markdown과 링크를 사용할 수 있습니다.
+- date: '2026.12'
+  text: One paper on web agent robustness got accepted to **ICLR 2027**.
 - date: '2026.09'
   text: Our **“WebArena-Pro”** got accepted to **NeurIPS 2026**.
 - date: '2025.09'
@@ -8,8 +10,7 @@
   text: Our **"ToolHaystack"** on the Long-term Interaction of Tool-augmented Language Models is accepted
     to **EMNLP 2025**.
 - date: '2025.05'
-  text: Two papers about Long CoT and Reward Overoptimization have been accepted at **ACL 2025**! See
-    you in Vienna 🇦🇹
+  text: Two papers about Long CoT and Reward Overoptimization have been accepted at **ACL 2025**!
 - date: '2024.08'
   text: 🏆 Our paper won the [Outstanding Paper Award](https://2024.aclweb.org/program/best_papers/) at
     ACL 2024!
