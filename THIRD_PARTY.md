@@ -31,8 +31,10 @@ The repository's existing `LICENSE` applies to the original Academic Pages theme
 The project page uses original HTML, CSS, and JavaScript. Its presentation was informed by the supplied examples:
 
 - [Right Advice, Wrong Reasons](https://github.com/dbsltm/dbsltm.github.io/tree/main/project/right-advice-wrong-reasons)
+- [FleetAlign](https://wyjeong.github.io/fleetalign/)
+- [SitCom](https://heeseungyun.com/SitCom/)
 - [ScholarCatalyst](https://github.com/ohmyksh/ohmyksh.github.io/tree/main/project/ScholarCatalyst)
 - [Science Slop Index](https://scientific-slop-demo.onrender.com/)
 
-The overview figure is extracted from Figure 2 of the author-provided WebVariants manuscript. Numerical results come from Table 1 and Figures 1 and 7; the discussion also summarizes Sections 3–5. No images or scripts from the example project pages are bundled.
+The overview and experiment plots come from Figures 2–4 of the author-provided WebVariants manuscript. Numerical results come from Tables 1 and 15, Section 4.4 and Figures 1 and 7. The editable metric examples are illustrative, and the discussion also summarizes Sections 3–5. No images or scripts from the example project pages are bundled.
 The project page loads [Inter](https://fonts.google.com/specimen/Inter) through Google Fonts (SIL OFL 1.1).

@@ -6,8 +6,10 @@
   authors: Dongjin Kang, Gunhee Kim
   venue: ICLR 2027
   links:
+  - label: Paper
+    url: https://openreview.net/forum?id=TYSv9rIhiQ
   - label: Project
-    url: ""
+    url: "/project/webvariants"
 - title: 'WebArena-Pro: A Heterogeneous, Multimodal, Reproducible Benchmark for Web Agents'
   year: 2026
   authors: Imene Kerboua‡, Fatemeh Pesaran Zadeh‡, Xing Han Lù, Weijian Qi, Alexander Miller, Junyi Song,
