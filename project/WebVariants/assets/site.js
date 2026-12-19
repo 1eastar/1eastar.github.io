@@ -225,9 +225,10 @@
       const active = paths.querySelector('.active');
       if (active !== paths.lastElementChild) paths.append(active);
       const model = models[index];
-      const summary = selectors.map((select, side) => '#' + rank(model, side) + ' on ' +
-        select.selectedOptions[0].textContent + ' (' + format(model[select.value]) + '%)');
-      $('rank-note').textContent = model.name + ' · ' + model.observation + ' · ' + summary.join(' → ');
+      const summary = selectors.map(select => format(model[select.value]) + '% on ' + select.selectedOptions[0].textContent);
+      const delta = model[keys[1]] - model[keys[0]];
+      $('rank-note').textContent = model.name + ' · ' + model.observation + ' · ' + summary.join(' → ') +
+        ' (' + (delta > 0 ? '+' : '') + format(delta) + ' percentage points)';
     }
     models.forEach((model, index) => {
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');

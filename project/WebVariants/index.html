@@ -185,11 +185,11 @@ permalink: /project/WebVariants/
   <div class="container">
     <div class="intro">
       <p class="kicker">03 &nbsp; / &nbsp; Inference</p>
-      <h2>Who comes <em>first?</em></h2>
-      <p>We evaluate nine agents on the same 228 tasks across five implementations of each website. Changing only the implementation can sharply raise or lower an agent’s success rate. It can even reverse the ranking of up to <strong>half of all agent pairs</strong>.</p>
+      <h2>Web agents are sensitive to <em>implementation changes</em></h2>
+      <p>We evaluated nine agents on the same 228 tasks across five implementations of each website. Pass^3 varied substantially even though the tasks and website functionality stayed fixed. The same implementation change could improve one agent’s performance and reduce another’s.</p>
     </div>
     <div class="panel rankings">
-      <div class="panel-heading"><h3>Agent rankings</h3><span>Nine 4B–8B agents · Pass^3 (%)</span></div>
+      <div class="panel-heading"><h3>Performance across implementations</h3><span>Nine 4B–8B agents · Pass^3 (%)</span></div>
       <div class="comparators">
         {% for side in (1..2) %}
           <select id="side-{{ side }}" aria-label="Implementation {{ side }}">
@@ -206,7 +206,7 @@ permalink: /project/WebVariants/
       </div>
       <p class="insight" id="rank-note" aria-live="polite"></p>
     </div>
-    <p class="caption">Choose two implementations and hover or tap an agent to trace its rank. Ties share a rank.</p>
+    <p class="caption">Choose two implementations and hover or tap an agent to compare its Pass^3 scores.<br>These differences also reversed the relative order of up to <strong>half of all agent pairs</strong>. Ties share a rank.</p>
     <details>
       <summary>View all scores</summary>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Agent scores">
@@ -223,7 +223,7 @@ permalink: /project/WebVariants/
     </details>
     <div class="notes">
       <article>
-        <h3>Can a screenshot help?</h3>
+        <h3>The effect of screenshots varies by implementation</h3>
         <p>Adding a screenshot to the accessibility tree helps some agents and hurts others. Even for one agent, the effect can change across implementations.</p>
         <div class="experiment">
           <label for="observation-model" class="sr-only">Model for screenshot comparison</label>
@@ -240,7 +240,7 @@ permalink: /project/WebVariants/
         <button class="figure-link" type="button" data-dialog="observations-dialog">View Figure 3 <i class="fa fa-expand" aria-hidden="true"></i></button>
       </article>
       <article>
-        <h3>Does the agent know it’s done?</h3>
+        <h3>Implementation affects termination after task completion</h3>
         <p>Even after the agent reaches the goal, it can fail to finish with <code>done()</code>. We measure how often this happens among runs that reached the goal.</p>
         <div class="experiment">
           <div class="model-label">Gemma4-26B-A4B-it <span>· Text + screenshot</span></div>
