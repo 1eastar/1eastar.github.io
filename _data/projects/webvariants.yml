@@ -1,4 +1,4 @@
-# WebVariants project page content. Paper and code URLs can be filled in after release.
+# WebVariants project page content.
 # Results: Tables 1 and 15. Training: Figures 1 and 7 of _tmp/WebVariants.pdf.
 # The email demo illustrates Figure 2.
 name: WebVariants
@@ -13,8 +13,8 @@ authors:
 - name: Gunhee Kim
   url: https://vision.snu.ac.kr/gunhee/
 affiliation: Seoul National University
-paper_url: '/#'
-code_url: '/#'
+paper_url: https://arxiv.org/abs/2612.43324
+code_url: https://github.com/1eastar/WebVariants
 year: 2027
 stats:
 - value: '9'

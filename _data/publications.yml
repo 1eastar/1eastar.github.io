@@ -7,7 +7,7 @@
   venue: ICLR 2027
   links:
   - label: Paper
-    url: https://openreview.net/forum?id=TYSv9rIhiQ
+    url: https://arxiv.org/abs/2612.43324
   - label: Project
     url: "/project/WebVariants"
 - title: 'WebArena-Pro: A Heterogeneous, Multimodal, Reproducible Benchmark for Web Agents'
@@ -52,7 +52,7 @@
     url: https://huggingface.co/datasets/LangAGI-Lab/WebPRMCollection_preference_pair
 - title: Rethinking Reward Model Evaluation Through the Lens of Reward Overoptimization
   year: 2025
-  authors: Sunghwan Kim‡, Dongjin Kang‡, Taeyoon Kwon, Hyungjoo Chae, Dongha Lee, Jinyoung Yeo
+  authors: Dongjin Kang‡, Sunghwan Kim‡, Taeyoon Kwon, Hyungjoo Chae, Dongha Lee, Jinyoung Yeo
   venue: ACL 2025
   links:
   - label: Paper
@@ -63,7 +63,7 @@
 - title: 'One Missing Piece for Open-Source Reasoning Models: A Dataset to Mitigate Cold-Starting Short
     CoT LLMs in RL'
   year: 2025
-  authors: Hyungjoo Chae‡, Dongjin Kang‡, Jihyuk Kim, Beong-woo Kwak, Sunghyun Park, Haeju Park, Jinyoung
+  authors: Dongjin Kang‡, Hyungjoo Chae‡, Jihyuk Kim, Beong-woo Kwak, Sunghyun Park, Haeju Park, Jinyoung
     Yeo, Moontae Lee, Kyungjae Lee
   venue: ACL 2024 Industry
   links:
@@ -73,7 +73,7 @@
     url: https://github.com/LGAI-Research/Long-CoT-Collection
 - title: Evaluating Robustness of Reward Models for Mathematical Reasoning
   year: 2024
-  authors: Sunghwan Kim‡, Dongjin Kang‡, Taeyoon Kwon, Hyungjoo Chae, Jungsoo Won, Dongha Lee, Jinyoung
+  authors: Dongjin Kang‡, Sunghwan Kim‡, Taeyoon Kwon, Hyungjoo Chae, Jungsoo Won, Dongha Lee, Jinyoung
     Yeo
   venue: Arxiv preprint.
   links:
